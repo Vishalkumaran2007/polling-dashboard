@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ poll['question'] }}</h1>
+<canvas id="resultsChart"></canvas>
+<script>
+    const ctx = document.getElementById('resultsChart');
+    const chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: {{ poll['options'] | map(attribute='text') | list | tojson }},
+            datasets: [{
+                label: 'Votes',
+                data: {{ poll['options'] | map(attribute='votes') | list | tojson }},
+                backgroundColor: [
+                    'rgba(54, 162, 235, 0.6)',
+                    'rgba(255, 99, 132, 0.6)',
+                    'rgba(255, 206, 86, 0.6)',
+                    'rgba(75, 192, 192, 0.6)'
+                ],
+                borderColor: '#333',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>
+{% endblock %}

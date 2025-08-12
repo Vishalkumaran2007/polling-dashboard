@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Available Polls</h1>
+{% if polls %}
+<ul>
+    {% for poll in polls %}
+        <li>
+            <a href="{{ url_for('poll', poll_id=poll['_id']) }}">{{ poll['question'] }}</a>
+        </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No polls available yet. <a href="{{ url_for('admin') }}">Create one</a></p>
+{% endif %}
+{% endblock %}

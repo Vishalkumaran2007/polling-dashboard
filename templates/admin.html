@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Create a New Poll</h1>
+<form method="POST">
+    <label>Question:
+        <input type="text" name="question" required>
+    </label><br><br>
+
+    <label>Option 1:
+        <input type="text" name="options" required>
+    </label><br>
+
+    <label>Option 2:
+        <input type="text" name="options" required>
+    </label><br>
+
+    <label>Option 3:
+        <input type="text" name="options">
+    </label><br>
+
+    <label>Option 4:
+        <input type="text" name="options">
+    </label><br><br>
+
+    <button type="submit">Create Poll</button>
+</form>
+{% endblock %}
